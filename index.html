@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3324f9">
+  <meta name="description" content="MALA — La realidad está del otro lado. Escucha nuestra música y síguenos.">
+  <title>MALA — La realidad está del otro lado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --blue: #3324f9;
+      --lime: #baff39;
+      --white: #fff;
+      --page-width: 920px;
+      --side-gutter: clamp(18px, 4.2vw, 44px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--blue);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: "Silkscreen", monospace;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a { color: inherit; }
+
+    .site-shell {
+      width: min(100%, var(--page-width));
+      margin-inline: auto;
+      padding: 0 var(--side-gutter) 42px;
+    }
+
+    .hero {
+      display: grid;
+      place-items: center;
+      padding: 24px 0 18px;
+    }
+
+    .brand-logo {
+      width: clamp(245px, 57vw, 355px);
+      max-height: 150px;
+      object-fit: contain;
+    }
+
+    .ticker {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-top: 2px solid rgba(255,255,255,.9);
+      border-bottom: 2px solid rgba(255,255,255,.9);
+      overflow: hidden;
+      padding: 12px 0 13px;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: ticker-scroll 22s linear infinite;
+    }
+
+    .ticker-copy {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding-right: 2.4rem;
+      font-size: clamp(16px, 3.2vw, 27px);
+      line-height: 1.45;
+      letter-spacing: .055em;
+    }
+
+    @keyframes ticker-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .content-section { margin-top: clamp(40px, 6vw, 62px); }
+
+    .section-title {
+      margin: 0 0 24px;
+      color: var(--lime);
+      font-size: clamp(27px, 6.5vw, 48px);
+      line-height: 1.25;
+      letter-spacing: .025em;
+      font-weight: 700;
+    }
+
+    .player-frame {
+      width: 100%;
+      min-height: 0;
+      border: 2px solid var(--white);
+      border-top: 3px solid #ff5a21;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+    }
+
+    .player-frame iframe {
+      display: block;
+      width: 100%;
+      height: clamp(420px, 54vw, 520px);
+      border: 0;
+      background: #fff;
+    }
+
+    .player-placeholder {
+      width: 100%;
+      aspect-ratio: 982 / 553;
+      object-fit: cover;
+    }
+
+    .player-note {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.76);
+      font: 11px/1.5 system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .subheading {
+      margin: 0 0 26px;
+      font-size: clamp(17px, 3.8vw, 25px);
+      line-height: 1.45;
+      letter-spacing: .045em;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 4.6vw, 44px);
+      align-items: center;
+      justify-items: center;
+      max-width: 690px;
+      margin-inline: auto;
+    }
+
+    .platform-link {
+      display: block;
+      width: min(100%, 190px);
+      border-radius: 22%;
+      transition: transform .18s ease;
+    }
+
+    .platform-link:hover,
+    .platform-link:focus-visible { transform: translateY(-4px); }
+
+    .platform-link:focus-visible,
+    .social-link:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 5px;
+    }
+
+    .platform-link img { width: 100%; }
+
+    .social-section { margin-top: clamp(42px, 7vw, 66px); }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 3.8vw, 34px);
+      align-items: center;
+    }
+
+    .social-link {
+      display: block;
+      min-width: 0;
+      transition: transform .18s ease;
+    }
+
+    .social-link:hover { transform: translateY(-3px); }
+    .social-link img { width: 100%; height: auto; }
+
+    .footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.35);
+      color: rgba(255,255,255,.68);
+      font: 11px/1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    @media (min-width: 760px) {
+      .site-shell { padding-inline: 44px; }
+      .hero { min-height: 390px; }
+      .platform-grid { gap: 54px; }
+      .social-grid { gap: 34px; }
+    }
+
+    @media (max-width: 380px) {
+      .site-shell { --side-gutter: 15px; }
+      .hero { min-height: 275px; }
+      .platform-grid { gap: 9px; }
+      .platform-link { border-radius: 20%; }
+      .ticker-copy { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      .platform-link, .social-link { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="site-shell">
+    <header class="hero" aria-label="MALA">
+      <img class="brand-logo" src="assets/mala-logo.webp" alt="MALA, ilustración del personaje con el nombre de la banda" width="150"  fetchpriority="high">
+    </header>
+
+    <div class="ticker" role="region" aria-label="La realidad está del otro lado">
+      <div class="ticker-track" aria-hidden="true">
+        <span class="ticker-copy">LA REALIDAD ESTÁ DEL OTRO LADO&nbsp; ✦ &nbsp;</span>
+        <span class="ticker-copy">LA REALIDAD ESTÁ DEL OTRO LADO&nbsp; ✦ &nbsp;</span>
+      </div>
+    </div>
+
+    <section class="content-section" aria-labelledby="music-title">
+      <h1 class="section-title" id="music-title">MÚSICA:</h1>
+
+      <div class="player-frame" id="soundcloud-slot">
+        <!-- Se muestra esta imagen hasta que agregues el src del iframe de SoundCloud. -->
+       <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2337453621&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/malamp3" title="MALA" target="_blank" style="color: #cccccc; text-decoration: none;">MALA</a> · <a href="https://soundcloud.com/malamp3/sets/mala" title="MALA" target="_blank" style="color: #cccccc; text-decoration: none;">MALA</a></div>
+      </div>
+     
+    </section>
+
+    <section class="content-section" aria-labelledby="listen-title">
+      <h2 class="subheading" id="listen-title">ESCUCHA TAMBIÉN EN:</h2>
+      <nav class="platform-grid" aria-label="Plataformas de música">
+        <a class="platform-link" href="https://open.spotify.com/artist/6VVnTZILvF4Sxm97rdJWos" aria-label="Escuchar MALA en Spotify (enlace provisional)" target="_blank" rel="noopener noreferrer">
+          <img src="assets/spotify.webp" alt="Spotify" width="219" height="219" loading="lazy">
+        </a>
+        <a class="platform-link" href="https://music.apple.com/mx/artist/mala/1629455081" aria-label="Escuchar MALA en Apple Music (enlace provisional)" target="_blank" rel="noopener noreferrer">
+          <img src="assets/apple-music.webp" alt="Apple Music" width="221" height="222" loading="lazy">
+        </a>
+        <a class="platform-link" href="https://music.youtube.com/playlist?list=OLAK5uy_lTg1SpRLQ1UsD95KCtPqrK_sF8POopLN4&si=PpcbB-pcWlgd8DCC&drli=1" aria-label="Escuchar MALA en YouTube Music (enlace provisional)" target="_blank" rel="noopener noreferrer">
+          <img src="assets/youtube-music.webp" alt="YouTube Music" width="223" height="224" loading="lazy">
+        </a>
+      </nav>
+    </section>
+
+    <section class="social-section" aria-labelledby="social-title">
+      <h2 class="section-title" id="social-title">REDES:</h2>
+      <nav class="social-grid" aria-label="Redes sociales de MALA">
+        <a class="social-link" href="https://www.instagram.com/mala.wav" aria-label="Instagram de MALA (enlace provisional)" target="_blank" rel="noopener noreferrer">
+          <img src="assets/instagram.webp" alt="Instagram" width="465" height="118" loading="lazy">
+        </a>
+        <a class="social-link" href="https://www.tiktok.com/@soyelmala" aria-label="TikTok de MALA (enlace provisional)" target="_blank" rel="noopener noreferrer">
+          <img src="assets/tiktok.webp" alt="TikTok" width="460" height="119" loading="lazy">
+        </a>
+      </nav>
+    </section>
+
+    <footer class="footer">Diseño y desarrollo por MUSGO.
+
+© 2027 MALA. Todos los derechos reservados.</footer>
+  </main>
+
+  <script>
+    /*
+      CONFIGURACIÓN:
+      1. En SoundCloud abre Compartir > Insertar (Embed).
+      2. Copia el valor del atributo src del iframe.
+      3. Pégalo en SOUNDCLOUD_EMBED_URL.
+      El reproductor solo acepta el dominio oficial w.soundcloud.com.
+    */
+    const SOUNDCLOUD_EMBED_URL = "";
+
+    if (SOUNDCLOUD_EMBED_URL) {
+      try {
+        const embedURL = new URL(SOUNDCLOUD_EMBED_URL);
+        if (embedURL.protocol === "https:" && embedURL.hostname === "w.soundcloud.com" &&
+            embedURL.pathname === "/player/") {
+          const frame = document.createElement("iframe");
+          frame.src = embedURL.href;
+          frame.title = "Reproductor de música de MALA en SoundCloud";
+          frame.loading = "lazy";
+          frame.allow = "autoplay";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          document.getElementById("soundcloud-slot").replaceChildren(frame);
+          document.querySelector(".player-note").hidden = true;
+        }
+      } catch (_) {
+        /* Si la URL no es válida, se conserva la vista previa. */
+      }
+    }
+  </script>
+</body>
+</html>
